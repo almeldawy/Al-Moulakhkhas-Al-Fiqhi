@@ -51,3 +51,13 @@ Le contenu d'une page est dans la balise `<template id="chapter-content">` : vou
 ## Publication (GitHub Pages)
 
 Dépôt → Settings → Pages → Source : « Deploy from a branch » → branche `main`, dossier `/ (root)`.
+
+## Application Android (APK)
+
+L'APK est construit **automatiquement par GitHub Actions** (`.github/workflows/build-apk.yml`) à chaque push sur `main` : le site est copié dans une enveloppe Capacitor (`android-app/`), signé avec `android-app/signing.jks`, puis publié dans la release **« Application Android (APK) »** (tag `apk-latest`, lien de téléchargement stable : onglet *Releases* du dépôt) et en artefact du workflow.
+
+- Première fois : onglet *Actions* → activer les workflows ; dans *Settings → Actions → General → Workflow permissions*, choisir **Read and write permissions**.
+- Lancement manuel : *Actions → Construire l'APK → Run workflow*.
+- Le `versionCode` suit le numéro d'exécution du workflow : chaque nouvel APK s'installe par-dessus le précédent (même signature).
+- Ne jamais remplacer `signing.jks` après la première diffusion (sinon la mise à jour par-dessus échoue).
+- Le contenu (chapitres, notes) est embarqué dans l'APK : il fonctionne hors ligne dès l'installation.
