@@ -2,7 +2,7 @@
    - les fichiers du site sont servis depuis le cache puis mis à jour en arrière-plan ;
    - toutes les pages listées dans assets/sommaire.js sont téléchargées pour la lecture hors ligne
      (automatiquement à la première visite, puis une fois par jour, ou via le bouton de l'accueil). */
-const VERSION = 'fiqh-v9';          // à changer pour forcer la mise à jour du service worker
+const VERSION = 'fiqh-v10';         // à changer pour forcer la mise à jour du service worker
 const CACHE = 'fiqh-pages';        // cache stable : survit aux mises à jour, les pages ne sont jamais perdues
 const BASE = new URL('./', self.location).href;
 let running = false;
@@ -24,7 +24,8 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+    // almeldawy.github.io est partagé entre plusieurs sites : ne supprimer que les anciens caches de celui-ci.
+    for (const k of await caches.keys()) if (k.startsWith('fiqh-') && k !== CACHE) await caches.delete(k);
     await self.clients.claim();
     cacheAll();
   })());
