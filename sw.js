@@ -2,20 +2,20 @@
    - les fichiers du site sont servis depuis le cache puis mis à jour en arrière-plan ;
    - toutes les pages listées dans assets/sommaire.js sont téléchargées pour la lecture hors ligne
      (automatiquement à la première visite, puis une fois par jour, ou via le bouton de l'accueil). */
-const VERSION = 'fiqh-v10';         // à changer pour forcer la mise à jour du service worker
+const VERSION = 'fiqh-v11';         // à changer pour forcer la mise à jour du service worker
 const CACHE = 'fiqh-pages';        // cache stable : survit aux mises à jour, les pages ne sont jamais perdues
 const BASE = new URL('./', self.location).href;
 let running = false;
 
-const CORE = ['./', 'index.html', 'fonts/fonts.css', 'assets/site.css', 'assets/app.js', 'assets/sommaire.js', 'assets/logo.png', 'manifest.webmanifest', 'offline.html', 'favicon.ico', 'assets/favicon-32.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-192.png', 'assets/icon-maskable-512.png', 'assets/apple-touch-icon.png'];
+const CORE = ['./', 'index.html', 'assets/site.css', 'assets/app.js', 'assets/sommaire.js', 'manifest.webmanifest', 'offline.html', 'favicon.ico', 'assets/favicon-32.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-192.png', 'assets/icon-maskable-512.png', 'assets/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await Promise.all(CORE.map((u) => cache.add(new Request(u, { cache: 'reload' })).catch(() => {})));
     try { // polices citées par le CSS
-      const css = await (await cache.match('fonts/fonts.css')).text();
-      const fonts = [...new Set([...css.matchAll(/url\(([^)"']+\.woff2)\)/g)].map((m) => m[1]))];
+      const css = await (await cache.match('assets/site.css')).text();
+      const fonts = [...new Set([...css.matchAll(/url\(\.\.\/fonts\/([^)"']+\.woff2)\)/g)].map((m) => m[1]))];
       await Promise.all(fonts.map((f) => cache.add(new Request('fonts/' + f)).catch(() => {})));
     } catch (err) {}
     self.skipWaiting();

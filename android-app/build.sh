@@ -32,10 +32,10 @@ done
 mkdir -p "$RES/values"
 cat > "$RES/values/ic_launcher_background.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
-<resources><color name="ic_launcher_background">#162538</color></resources>
+<resources><color name="ic_launcher_background">#17402f</color></resources>
 XML
 find "$RES" -name 'splash*.png' | while read -r f; do
-  convert -size 2732x2732 xc:'#162538' \( "$ROOT/assets/icon-512.png" -resize 560x560 \) -gravity center -composite "$f"
+  convert -size 2732x2732 xc:'#17402f' \( "$ROOT/assets/icon-512.png" -resize 560x560 \) -gravity center -composite "$f"
 done
 
 echo "▶ 5/6 version et signature"

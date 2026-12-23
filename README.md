@@ -3,15 +3,14 @@
 ## Arborescence du dépôt
 
 ```
-index.html                 ← accueil (Ma lecture, liste des livres)
+index.html                 ← accueil (couverture, liste des livres)
 sw.js, manifest.webmanifest← lecture hors ligne et installation sur l'écran d'accueil
 outils/docx_vers_html.py   ← convertit un .docx en page de chapitre
-outils/main.css, tailwind.config.js, build_css.sh ← sources du CSS (voir plus bas)
 assets/
   sommaire.js              ← liste des livres et de leurs chapitres (source unique)
   app.js                   ← moteur du site (menu, recherche, marque-pages, progression…)
-  site.css                 ← CSS compilé (Tailwind + styles du site)
-  fonts/                   ← polices hébergées (fonts.css + .woff2 : Inter, Literata, Amiri)
+  site.css                 ← CSS du site (design repris d'Al-Fiqh al-Muyassar : vert, or, crème)
+fonts/                     ← polices hébergées (.woff2 : EB Garamond, Amiri)
 kitab-1/  index.html       ← page du livre 1
           sub-1-1.html     ← chapitre 1 du livre 1 …
 … jusqu'à kitab-21/
@@ -33,9 +32,8 @@ automatiquement (une fois par jour, ou via « Mettre à jour »). Si vous modifi
 
 ## Modifier le design
 
-`assets/site.css` est généré. Après avoir modifié `outils/main.css`, `assets/app.js` ou la palette :
-`npm install --no-save tailwindcss@3` puis `sh outils/build_css.sh`.
-Ajouter un chapitre ne demande aucune régénération.
+`assets/site.css` s'édite directement (aucune compilation). Variables de couleur en tête de fichier (`:root` et `:root[data-theme=dark]`).
+Le panneau latéral, la couverture et les pages sont construits par `assets/app.js`. Ajouter un chapitre ne demande aucune régénération.
 
 ## Ajouter un chapitre depuis un fichier Word
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -12,17 +12,17 @@
   <meta name="apple-mobile-web-app-title" content="Al-Moulakhkhas">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="application-name" content="Al-Moulakhkhas">
-  <meta name="theme-color" content="#263b55">
+  <meta name="theme-color" content="#17402f">
   <title>La prière des gens ayant des excuses légales (malades, voyageurs…) — Al-Moulakhkhas Al-Fiqhi</title>
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem('fiqh_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <script>(function(){try{var t=localStorage.getItem('fiqh_theme'),d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;r.dataset.theme=d?'dark':'light';var f=parseInt(localStorage.getItem('fiqh_font')||'0',10)||0;r.style.setProperty('--zoom',[.9,1,1.12,1.26,1.42][Math.max(-1,Math.min(3,f))+1])}catch(e){}})()</script>
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="preload" href="../fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="preload" href="../fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-page="chapter" data-book="2" data-id="2-26" class="bg-cream-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen">
-  <div id="app" class="min-h-screen flex flex-col"></div>
+<body data-page="chapter" data-book="2" data-id="2-26">
+  <div id="app"></div>
 
   <!-- ▼ CONTENU DU CHAPITRE ▼ -->
   <template id="chapter-content">
