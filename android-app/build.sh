@@ -64,6 +64,7 @@ grep -n "signingConfig\|versionCode\|versionName" android/app/build.gradle
 if [ "${SKIP_GRADLE:-0}" = "1" ]; then echo "SKIP_GRADLE=1 : arrêt avant la compilation"; exit 0; fi
 
 echo "▶ 6/6 compilation"
+python3 "$ROOT/.github/plein-ecran.py" "$(pwd)"  # plein écran + écran allumé
 ( cd android && chmod +x gradlew && ./gradlew --no-daemon assembleRelease )
 cp android/app/build/outputs/apk/release/app-release.apk dist/Al-Moulakhkhas.apk
 ls -la dist
