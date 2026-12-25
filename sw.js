@@ -2,7 +2,7 @@
    - les fichiers du site sont servis depuis le cache puis mis à jour en arrière-plan ;
    - toutes les pages listées dans assets/sommaire.js sont téléchargées pour la lecture hors ligne
      (automatiquement à la première visite, puis une fois par jour, ou via le bouton de l'accueil). */
-const VERSION = 'fiqh-v11';         // à changer pour forcer la mise à jour du service worker
+const VERSION = 'fiqh-v12';         // à changer pour forcer la mise à jour du service worker
 const CACHE = 'fiqh-pages';        // cache stable : survit aux mises à jour, les pages ne sont jamais perdues
 const BASE = new URL('./', self.location).href;
 let running = false;

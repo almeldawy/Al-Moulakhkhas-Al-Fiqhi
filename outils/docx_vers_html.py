@@ -14,23 +14,30 @@ ROOT = Path(__file__).resolve().parent.parent
 AR = re.compile(r'[؀-ۿﭐ-﷿ﹰ-﻿]')
 
 PAGE = """<!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="../assets/logo.png">
-  <link rel="apple-touch-icon" href="../assets/logo.png">
-  <meta name="theme-color" content="#005c83">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Al-Moulakhkhas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="application-name" content="Al-Moulakhkhas">
+  <meta name="theme-color" content="#17402f">
   <title>{title} — Al-Moulakhkhas Al-Fiqhi</title>
   <meta name="color-scheme" content="light dark">
-  <script>try{{var t=localStorage.getItem('fiqh_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}}catch(e){{}}</script>
+  <script>(function(){{try{{var t=localStorage.getItem('fiqh_theme'),d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;r.dataset.theme=d?'dark':'light';var f=parseInt(localStorage.getItem('fiqh_font')||'0',10)||0;r.style.setProperty('--zoom',[.9,1,1.12,1.26,1.42][Math.max(-1,Math.min(3,f))+1])}}catch(e){{}}}})()</script>
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="preload" href="../fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="preload" href="../fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-page="chapter" data-book="{book}" data-id="{cid}" class="bg-cream-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen">
-  <div id="app" class="min-h-screen flex flex-col"></div>
+<body data-page="chapter" data-book="{book}" data-id="{cid}">
+  <div id="app"></div>
 
   <!-- ▼ CONTENU DU CHAPITRE ▼ -->
   <template id="chapter-content">
